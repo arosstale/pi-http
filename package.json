@@ -2,9 +2,29 @@
   "name": "@artale/pi-http",
   "version": "1.0.0",
   "description": "Quick HTTP client for API testing. /http GET url | POST url -d body",
-  "keywords": ["pi-package", "pi-extension", "http", "api", "rest", "fetch"],
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "http",
+    "api",
+    "rest",
+    "fetch"
+  ],
   "license": "MIT",
   "author": "artale",
-  "repository": { "type": "git", "url": "https://github.com/arosstale/pi-http.git" },
-  "extensions": ["extensions/pi-http.ts"]
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arosstale/pi-http.git"
+  },
+  "extensions": [
+    "extensions/pi-http.ts"
+  ],
+  "pi": {
+    "commands": [
+      "http"
+    ],
+    "tools": [
+      "http_request"
+    ]
+  }
 }
