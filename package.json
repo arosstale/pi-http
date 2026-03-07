@@ -1,6 +1,6 @@
 {
   "name": "@artale/pi-http",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Quick HTTP client for API testing. /http GET url | POST url -d body",
   "keywords": [
     "pi-package",
