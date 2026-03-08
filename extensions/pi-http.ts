@@ -84,7 +84,7 @@ function parseArgs(raw: string): { method: string; url: string; headers: Record<
 export default function piHttp(pi: ExtensionAPI) {
   pi.registerCommand("http", {
     description: "Quick HTTP requests. /http GET url | /http POST url -d '{...}' -H 'Header: val'",
-    execute: async (ctx, args) => {
+    handler: async (args, ctx) => {
       const { method, url, headers, body } = parseArgs(args.trim());
       if (!url) { ctx.ui.notify("Usage: /http METHOD url [-d body] [-H 'Header: val'] [-j]", "info"); return; }
 
@@ -131,7 +131,7 @@ export default function piHttp(pi: ExtensionAPI) {
   });
 
   // Also register as an LLM tool
-  pi.registerTool("http_request", {
+  pi.registerTool({ name: "http_request",
     description: "Make an HTTP request and return the response",
     parameters: Type.Object({
       method: Type.String({ description: "HTTP method: GET, POST, PUT, DELETE, PATCH" }),
